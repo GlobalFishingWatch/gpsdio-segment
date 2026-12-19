@@ -1,7 +1,6 @@
-include CHANGES.md
-include LICENSE.txt
-include MANIFEST.in
+include LICENSE
 include README.rst
-include setup.py
-include setup.cfg
-recursive-include tests *.py
+
+recursive-include tests *
+recursive-exclude * __pycache__
+recursive-exclude * *.py[cod]

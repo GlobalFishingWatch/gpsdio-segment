@@ -52,15 +52,16 @@ Developing
     $ cd gpsdio-segment
     $ virtualenv venv
     $ source venv/bin/activate
-    $ pip install -e .\[dev\]
+    $ pip install -e .\[test\]
     $ py.test tests --cov gpsdio_segment --cov-report term-missing
 
 You can also use the docker environment if you don't want to use any dependency
 on your machine. Just install `docker <https://www.docker.com/>`_ and `docker
-compose <https://docs.docker.com/compose/`_ and then you can run development
+compose <https://docs.docker.com/compose/>`_ and then you can run development
 commands inside the container by running this:
 
 .. code-block:: console
+
     $ [sudo] docker-compose run dev py.test tests
 
 Where `sudo` is used on Linux, but not on Mac.
@@ -72,12 +73,15 @@ If you make changes and you know they are right, but test_cli.py is failing beca
 different, you can update the expected output with this
 
 .. code-block:: console
+
     gpsdio segment ./tests/data/416000000.json ./tests/data/segmented-416000000.json
 
 
 
-To sort a newlineJSON file by timestamp
+To sort a newlineJSON file by timestamp:
+
 .. code-block:: console
+
     cat tests/data/416000000.json | jq -s -c '. | sort_by(.timestamp)[]'
 
 
@@ -86,4 +90,4 @@ To sort a newlineJSON file by timestamp
 License
 -------
 
-See ``LICENSE.txt``
+See ``LICENSE``

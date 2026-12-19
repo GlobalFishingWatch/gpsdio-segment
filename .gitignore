@@ -72,3 +72,6 @@ target/
 .DS_Store
 
 debug/
+
+# uv lock file is not committed (the library is resolved fresh on CI)
+uv.lock

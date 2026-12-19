@@ -1,14 +1,14 @@
 """
 Tools for segmenting positional AIS messages into continuous tracks.
-
-Includes a CLI plugin for `gpsdio` to run the algorithm.
 """
 
+
+import importlib.metadata
 
 from gpsdio_segment.core import Segmentizer  # noqa: F401
 from gpsdio_segment.segment import BadSegment, Segment  # noqa: F401
 
-__version__ = "3.0.0"
+__version__ = importlib.metadata.version("gpsdio-segment")
 
 __author__ = "Paul Woods"
 __email__ = "paul@globalfishingwatch.org"

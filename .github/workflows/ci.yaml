@@ -1,0 +1,70 @@
+name: ci
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        os: ["ubuntu-latest"]
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+
+    steps:
+    - name: Checkout codes
+      id: checkout-codes
+      uses: actions/checkout@v6
+
+    - name: Setup python
+      id: setup-python
+      uses: actions/setup-python@v6
+      with:
+        python-version: ${{ matrix.python-version }}
+        architecture: x64
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        enable-cache: true
+
+    - name: Install the project
+      run: uv sync --extra test
+
+    - name: Run tests
+      run: uv run pytest tests --cov=src --cov-report=term-missing
+
+  build:
+    name: Build the package
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout codes
+      id: checkout-codes
+      uses: actions/checkout@v6
+
+    - name: Setup python
+      id: setup-python
+      uses: actions/setup-python@v6
+      with:
+        python-version: "3.12"
+        architecture: x64
+
+    - name: Install uv
+      uses: astral-sh/setup-uv@v7
+      with:
+        enable-cache: true
+
+    - name: Install the project
+      run: uv sync --extra build
+
+    - name: Build the sdist and the wheel
+      run: uv run python -m build
+
+    - name: Check the distributions
+      run: uv run twine check dist/*

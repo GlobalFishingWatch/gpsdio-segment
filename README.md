@@ -1,6 +1,9 @@
 <h1 align="center" style="border-bottom: none;"> gpsdio-segment </h1>
 
 <p align="center">
+  <a href="https://github.com/GlobalFishingWatch/gpsdio-segment/actions/workflows/ci.yaml">
+    <img alt="CI" src="https://github.com/GlobalFishingWatch/gpsdio-segment/actions/workflows/ci.yaml/badge.svg"/>
+  </a>
   <a>
     <img alt="Python versions" src="https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue">
   </a>
@@ -15,6 +18,9 @@ Segments a stream of positional AIS (or VMS) messages into continuous tracks.
 [How to Write a Git Commit Message]: https://cbea.ms/git-commit/
 [Semantic Versioning]: https://semver.org
 [uv]: https://docs.astral.sh/uv/
+
+[pyproject.toml]: pyproject.toml
+[release.yaml]: .github/workflows/release.yaml
 
 [pipe-segment]: https://github.com/GlobalFishingWatch/pipe-segment
 [matcher.py]: src/gpsdio_segment/matcher.py
@@ -121,4 +127,14 @@ Regarding the git workflow, we follow [GitHub Flow].
 
 Try to write good commit messages. See [How to Write a Git Commit Message] guide for details.
 
+### How to Release
+
+Creating a tag will automatically trigger a GitHub Action ([release.yaml]) to publish the package to
+PyPI and to create the GitHub release, with automatically generated release notes.
+The tag must match the version declared in [pyproject.toml]; this will be validated by the action.
+The tag name must follow the format `vX.Y.Z`.
+
 </div>
+
+> [!NOTE]
+In this context, **X**, **Y** and **Z** refer to **MAJOR**, **MINOR** and **PATCH** of [Semantic Versioning].

@@ -229,7 +229,7 @@ class MsgProcessor:
         msg["destinations"] = msg_dests = {}
 
         if time_key in self.identities:
-            for transponder_type in POSITION_TYPES.get(msg.get("type"), ()):
+            for transponder_type in sorted(POSITION_TYPES.get(msg.get("type"), ())):
                 match_key = (transponder_type, receiver_type, source)
                 if match_key in self.identities[time_key]:
                     idents = self.identities[time_key][match_key]
@@ -237,7 +237,7 @@ class MsgProcessor:
                         msg_idents[k] = msg_idents.get(k, 0) + v
 
         if time_key in self.destinations:
-            for transponder_type in POSITION_TYPES.get(msg.get("type"), ()):
+            for transponder_type in sorted(POSITION_TYPES.get(msg.get("type"), ())):
                 match_key = (transponder_type, receiver_type, source)
                 if match_key in self.destinations[time_key]:
                     dests = self.destinations[time_key][match_key]

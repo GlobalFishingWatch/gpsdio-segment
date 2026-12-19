@@ -1,5 +1,7 @@
 include LICENSE
-include README.rst
+include README.md
+
+include assets/*.png
 
 recursive-include tests *
 recursive-exclude * __pycache__

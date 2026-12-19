@@ -1,4 +1,7 @@
 """Test application of identities"""
+import os
+import subprocess
+import sys
 from datetime import datetime, timedelta
 
 import pytz
@@ -269,3 +272,41 @@ def test_multiple_identities():
         {},
         {},
     ]
+
+
+_AIS27_ORDER_SCRIPT = """
+from datetime import datetime
+
+import pytz
+
+from gpsdio_segment.matcher import Matcher
+from gpsdio_segment.msg_processor import MsgProcessor
+
+ts = datetime(2020, 1, 1, 0, 0, tzinfo=pytz.UTC)
+processor = MsgProcessor(Matcher.very_slow, ssvid=1)
+processor._store_info(
+    {"type": "AIS.5", "timestamp": ts, "shipname": "A", "destination": "DEST A"}
+)
+processor._store_info(
+    {"type": "AIS.24", "timestamp": ts, "shipname": "B", "destination": "DEST B"}
+)
+msg = {"type": "AIS.27", "timestamp": ts}
+processor.add_info_to_msg(msg)
+print([i.transponder_type for i in msg["identities"]])
+print([d.destination for d in msg["destinations"]])
+"""
+
+
+def test_identities_and_destinations_order_is_deterministic():
+    outputs = set()
+    for seed in range(8):
+        result = subprocess.run(
+            [sys.executable, "-c", _AIS27_ORDER_SCRIPT],
+            env={**os.environ, "PYTHONHASHSEED": str(seed)},
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        outputs.add(result.stdout)
+
+    assert outputs == {"['AIS-A', 'AIS-B']\n['DEST A', 'DEST B']\n"}
